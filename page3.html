@@ -2,176 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For You 💖</title>
+<title>Your Story 💙</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-/* ===== COLLAGE BACKGROUND ===== */
+/* ===== GLOBAL ===== */
 body{
-    height:100vh;
     font-family:'Poppins', sans-serif;
     overflow:hidden;
 }
 
-.bg-collage{
+/* ===== AUDIO ===== */
+audio{display:none}
+
+/* ===== PAGE BASE ===== */
+.page{
+    position:fixed;
+    inset:0;
+    transform:translateX(100%);
+    transition:transform 0.8s ease;
+}
+
+.page.active{transform:translateX(0)}
+.page.exit-left{transform:translateX(-100%)}
+
+/* ===== PAGE 3 ===== */
+#page3 .bg{
     position:fixed;
     inset:0;
     display:grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columns */
-    grid-template-rows: repeat(2, 1fr);    /* 2 rows */
-    background:#000;
+    grid-template-columns:1fr 1fr;
     z-index:-1;
 }
-
-.bg-collage img{
+#page3 .bg img{
     width:100%;
     height:100%;
     object-fit:contain;
     background:#000;
-    margin: auto;
+}
+#page3 .center{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+#page3 .box{
+    background:rgba(0,0,0,0.45);
+    padding:45px;
+    border-radius:22px;
+    color:#fff;
+    text-align:center;
+    animation:pop .8s ease;
+}
+@keyframes pop{
+    from{transform:scale(.9);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+#page3 h2{margin-bottom:18px}
+#page3 button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#6a5acd;
+    color:#fff;
+    cursor:pointer;
+}
+.arrow{
+    margin-top:28px;
+    font-size:42px;
+    cursor:pointer;
+    animation:swipe 1.6s infinite;
+}
+@keyframes swipe{
+    0%{transform:translateX(0);opacity:.5}
+    50%{transform:translateX(18px);opacity:1}
+    100%{transform:translateX(0);opacity:.5}
 }
 
-/* PAGE */
-.page3{
+/* ===== PAGE 4 ===== */
+#page4 .bg{
+    position:fixed;
+    inset:0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(2,1fr);
+    background:#000;
+    z-index:-1;
+}
+#page4 .bg img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+.cardPage{
     width:900px;
     max-width:95%;
     background:#ffffffee;
     border-radius:22px;
     padding:40px 30px;
     text-align:center;
-    animation:slideIn 1s ease;
-    position:relative;
-    margin:auto;
+    position:absolute;
     top:50%;
-    transform:translateY(-50%);
+    left:50%;
+    transform:translate(-50%,-50%);
 }
-
-@keyframes slideIn{
-    from{transform:translate(120px,-50%); opacity:0;}
-    to{transform:translate(0,-50%); opacity:1;}
-}
-
-/* TEXT */
 #intro{
     font-size:22px;
     min-height:30px;
     color:#444;
 }
-
-/* BUTTON (NOW ABOVE TEXT) */
-.openBtn{
-    margin:22px 0 10px;
-    display:none;
-}
-
-.openBtn button{
-    background:#6a5acd;
-    color:white;
-    border:none;
-    padding:12px 26px;
-    border-radius:30px;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.openBtn button:hover{
-    background:#5548c8;
-}
-
 #mainText{
     margin-top:10px;
-    font-family:'Dancing Script', cursive;
+    font-family:'Dancing Script',cursive;
     font-size:60px;
     color:#6a5acd;
     opacity:0;
 }
-
-/* GLOW */
 .glow{
     animation:glow 2s infinite alternate;
 }
-
 @keyframes glow{
-    from{text-shadow:0 0 6px #aaa;}
-    to{text-shadow:0 0 20px #6a5acd;}
+    from{text-shadow:0 0 6px #aaa}
+    to{text-shadow:0 0 20px #6a5acd}
 }
-
-/* CARD OVERLAY */
-.cardOverlay{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.6);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:10;
+.openBtn{display:none;margin:20px 0}
+.openBtn button{
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    background:#6a5acd;
+    color:#fff;
+    cursor:pointer;
 }
 
 /* CARD */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
 .card{
     width:520px;
-    max-width:90%;
     height:340px;
     perspective:1200px;
 }
-
-.cardInner{
+.inner{
     width:100%;
     height:100%;
-    position:relative;
     transform-style:preserve-3d;
-    transition:transform 1.2s ease;
+    transition:1.2s;
 }
-
-.card.open .cardInner{
-    transform:rotateY(180deg);
-}
-
-.cardFace{
+.card.open .inner{transform:rotateY(180deg)}
+.face{
     position:absolute;
-    width:100%;
-    height:100%;
+    inset:0;
     backface-visibility:hidden;
-    border-radius:14px;
-    box-shadow:0 20px 40px rgba(0,0,0,0.3);
     display:flex;
     justify-content:center;
     align-items:center;
+    border-radius:14px;
     padding:25px;
+    font-family:'Dancing Script',cursive;
 }
-
-/* FRONT */
-.cardFront{
-    background:#f5e6c8;
-    font-family:'Dancing Script', cursive;
-    font-size:38px;
-}
-
-/* BACK */
-.cardBack{
+.front{background:#f5e6c8;font-size:36px}
+.back{
     background:#fff;
     transform:rotateY(180deg);
-    font-family:'Dancing Script', cursive;
     font-size:22px;
-    line-height:1.8;
-    text-align:center;
 }
-
-/* CLOSE */
-.closeCard{
+.close{
     position:absolute;
     top:15px;
     right:20px;
-    font-size:20px;
     cursor:pointer;
 }
 </style>
@@ -179,89 +189,104 @@ body{
 
 <body>
 
-<!-- COLLAGE -->
-<div class="bg-collage">
-    <img src="images/p1.jpeg">
-    <img src="images/p2.jpeg">
-    <img src="images/p3.jpeg">
-    <img src="images/p4.jpeg">
-    <img src="images/p5.jpeg">
-    <img src="images/p6.jpeg">
-</div>
+<!-- AUDIO (CONTINUOUS) -->
+<audio id="bgm" src="images/bgm.mp3" autoplay loop></audio>
 
-<!-- AUDIO -->
-<audio id="bgm" src="images/bgm.mp3" loop></audio>
+<!-- ================= PAGE 3 ================= -->
+<section id="page3" class="page active">
+    <div class="bg">
+        <img src="images/bg1.jpeg">
+        <img src="images/bg2.jpeg">
+    </div>
+    <div class="center">
+        <div class="box">
+            <h2>Do you know how special you are to me? 💙</h2>
+            <button onclick="alert('No matter how much we grow or change, you’re someone I know I’ll always remember. 😄')">Click to know</button>
+            <div class="arrow" onclick="goNext()">➡️</div>
+        </div>
+    </div>
+</section>
 
-<div class="page3">
-    <div id="intro"></div>
-
-    <!-- BUTTON ABOVE -->
-    <div class="openBtn">
-        <button id="openCard">Click Here 💌</button>
+<!-- ================= PAGE 4 ================= -->
+<section id="page4" class="page">
+    <div class="bg">
+        <img src="images/p1.jpeg"><img src="images/p2.jpeg"><img src="images/p3.jpeg">
+        <img src="images/p4.jpeg"><img src="images/p5.jpeg"><img src="images/p6.jpeg">
     </div>
 
-    <div id="mainText">Happy Birthday 🎂</div>
-</div>
+    <div class="cardPage">
+        <div id="intro"></div>
+        <div class="openBtn">
+            <button id="openCard">Click Here 💌</button>
+        </div>
+        <div id="mainText">Happy Birthday 🎂</div>
+    </div>
+</section>
 
 <!-- CARD -->
-<div class="cardOverlay" id="cardOverlay">
+<div class="overlay" id="overlay">
     <div class="card" id="card">
-        <div class="cardInner">
-            <div class="cardFace cardFront">
-                For You 💖
-            </div>
-            <div class="cardFace cardBack">
-               Having you as my brother is one of
+        <div class="inner">
+            <div class="face front">For You 💖</div>
+            <div class="face back">
+                Having you as my brother is one of
                the best gifts anyone could ever ask 
                for. Your presence in my life is a 
                true blessing, and I cherish our bond" ✨
             </div>
         </div>
-        <div class="closeCard" id="closeCard">✖</div>
+        <div class="close" onclick="closeCard()">✖</div>
     </div>
 </div>
 
 <script>
-/* MUSIC */
+/* MUSIC UNMUTE */
 const bgm = document.getElementById("bgm");
-window.addEventListener("click", () => bgm.play(), { once:true });
+window.addEventListener("click",()=>bgm.muted=false,{once:true});
 
-/* TEXT */
-const introText = "And this is why today is special...";
-const introEl = document.getElementById("intro");
+/* PAGE SWITCH */
+function goNext(){
+    page3.classList.add("exit-left");
+    page4.classList.add("active");
+    resetTyping();
+    setTimeout(typeIntro,600);
+}
+
+/* TYPING FIX */
+const text = "And this is why today is special...";
+const intro = document.getElementById("intro");
 const mainText = document.getElementById("mainText");
 const openBtn = document.querySelector(".openBtn");
+let i=0;
 
-let i = 0;
-
+function resetTyping(){
+    intro.textContent="";
+    mainText.style.opacity=0;
+    openBtn.style.display="none";
+    i=0;
+}
 function typeIntro(){
-    if(i < introText.length){
-        introEl.textContent += introText[i++];
-        setTimeout(typeIntro, 80);
-    } else {
-        setTimeout(() => {
-            mainText.style.opacity = 1;
+    if(i<text.length){
+        intro.textContent+=text[i++];
+        setTimeout(typeIntro,80);
+    }else{
+        setTimeout(()=>{
+            mainText.style.opacity=1;
             mainText.classList.add("glow");
-            openBtn.style.display = "block";
-        }, 400);
+            openBtn.style.display="block";
+        },400);
     }
 }
-typeIntro();
 
 /* CARD */
-const cardOverlay = document.getElementById("cardOverlay");
-const card = document.getElementById("card");
-
-document.getElementById("openCard").onclick = () => {
-    cardOverlay.style.display = "flex";
-    bgm.play();
-    setTimeout(() => card.classList.add("open"), 200);
-};
-
-document.getElementById("closeCard").onclick = () => {
+openCard.onclick=()=>{
+    overlay.style.display="flex";
+    setTimeout(()=>card.classList.add("open"),200);
+}
+function closeCard(){
     card.classList.remove("open");
-    setTimeout(() => cardOverlay.style.display="none", 600);
-};
+    setTimeout(()=>overlay.style.display="none",600);
+}
 </script>
 
 </body>
