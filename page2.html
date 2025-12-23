@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Did You Know?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background-image:url("images/spacebg.jpg"); /* YOUR IMAGE */
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+}
+
+/* PAGE 2 */
+.page2{
+    width:900px;
+    max-width:95%;
+    background:#ffffffee;
+    border-radius:22px;
+    padding:30px;
+    text-align:center;
+    animation:pop 0.8s ease;
+    transition:0.8s ease;
+}
+
+.page2.exit{
+    transform:translateX(-120px);
+    opacity:0;
+}
+
+@keyframes pop{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+#didYouKnow{
+    font-family:'Dancing Script', cursive;
+    font-size:42px;
+    color:#6a5acd;
+    min-height:55px;
+    letter-spacing:2px;
+}
+
+/* BUTTON */
+.clickBtn{
+    display:none;
+    margin-top:20px;
+}
+
+.clickBtn button{
+    background:#6a5acd;
+    color:#fff;
+    border:none;
+    padding:10px 24px;
+    font-size:16px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* SWIPE ARROW */
+.swipeArrow{
+    margin-top:25px;
+    font-size:38px;
+    color:#6a5acd;
+    animation:bounce 1.2s infinite;
+    cursor:grab;
+    user-select:none;
+}
+
+.swipeArrow small{
+    display:block;
+    font-size:14px;
+    color:#444;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateX(0);}
+    50%{transform:translateX(12px);}
+}
+
+/* OLD PAPER */
+.paper{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.paper-content{
+    width:80%;
+    max-width:600px;
+    background:#f5e6c8;
+    border-radius:12px;
+    padding:35px;
+    font-family:'Dancing Script', cursive;
+    animation:unfold 0.8s ease;
+    position:relative;
+}
+
+@keyframes unfold{
+    from{transform:scaleY(0.2); opacity:0;}
+    to{transform:scaleY(1); opacity:1;}
+}
+
+.paper-content h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+#letterText{
+    font-size:20px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+.closePaper{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page2" id="page2">
+
+    <h1 id="didYouKnow"></h1>
+
+    <div class="clickBtn">
+        <button id="openPaper">Click 💌</button>
+    </div>
+
+    <div class="swipeArrow" id="swipeArrow">
+        <i class="fa-solid fa-arrow-right"></i>
+        <small>Swipe right</small>
+    </div>
+
+</div>
+
+<!-- OLD PAPER -->
+<div class="paper" id="paper">
+    <div class="paper-content">
+        <i class="fa-solid fa-xmark closePaper"></i>
+        <h2>ON YOUR BIRTHDAY<br>IN 2009 😆</h2>
+        <div id="letterText"></div>
+    </div>
+</div>
+
+<script>
+/* TEXT */
+const headingText = "DID YOU KNOW ?";
+const messageText =
+`NASA found Galaxy NGC 4214 🥳
+
+The dwarf galaxy NGC 4214 is ablaze
+with young stars and gas clouds.
+
+Located around 10 million light-years away,
+this galaxy helps scientists study
+how stars are born and evolve ✨`;
+
+const headingSpeed = 120;
+const messageSpeed = 45;
+
+const headingEl = document.getElementById("didYouKnow");
+const letterEl = document.getElementById("letterText");
+const clickBtn = document.querySelector(".clickBtn");
+const paper = document.getElementById("paper");
+const page2 = document.getElementById("page2");
+const arrow = document.getElementById("swipeArrow");
+
+let h=0, m=0;
+
+/* TYPE HEADING */
+function typeHeading(){
+    if(h < headingText.length){
+        headingEl.textContent += headingText[h++];
+        setTimeout(typeHeading, headingSpeed);
+    } else {
+        clickBtn.style.display="block";
+    }
+}
+
+/* TYPE LETTER */
+function typeMessage(){
+    if(m < messageText.length){
+        letterEl.textContent += messageText[m++];
+        setTimeout(typeMessage, messageSpeed);
+    }
+}
+
+typeHeading();
+
+/* PAPER EVENTS */
+document.getElementById("openPaper").onclick = ()=>{
+    paper.style.display="flex";
+    letterEl.textContent="";
+    m=0;
+    setTimeout(typeMessage,400);
+};
+
+document.querySelector(".closePaper").onclick = ()=>{
+    paper.style.display="none";
+};
+
+/* SWIPE RIGHT → PAGE 3 */
+let startX=0;
+
+function goNext(){
+    page2.classList.add("exit");
+    setTimeout(()=>{
+        window.location.href="page3.html"; // PAGE 3
+    },800);
+}
+
+arrow.addEventListener("touchstart",e=>{
+    startX = e.touches[0].clientX;
+});
+
+arrow.addEventListener("touchend",e=>{
+    if(e.changedTouches[0].clientX - startX > 60){
+        goNext();
+    }
+});
+
+arrow.addEventListener("mousedown",e=>{
+    startX = e.clientX;
+    document.onmouseup = ev=>{
+        if(ev.clientX - startX > 60){
+            goNext();
+        }
+        document.onmouseup=null;
+    }
+});
+</script>
+
+</body>
+</html>
